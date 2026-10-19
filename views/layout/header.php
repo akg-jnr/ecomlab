@@ -1,5 +1,22 @@
 <?php
+
 require_once __DIR__ . '/../../core/core.php';
+require_once __DIR__ . '/../../controllers/CartController.php';
+
+$cartCount = 0;
+
+try {
+    $cartController = new CartController();
+
+    $cartIp = $cartController->getUserIp();
+
+    $cartCount = $cartController->getCartCount($cartIp);
+
+} catch (PDOException $exception) {
+    error_log($exception->getMessage());
+    $cartCount = 0;
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,6 +42,10 @@ require_once __DIR__ . '/../../core/core.php';
 
         <a href="<?= e(url('index.php')) ?>">
             Home
+        </a>
+
+        <a href="<?= e(url('views/cart.php')) ?>">
+            Cart (<?= (int) $cartCount ?>)
         </a>
 
         <?php if (is_logged_in()): ?>
@@ -56,6 +77,8 @@ require_once __DIR__ . '/../../core/core.php';
                 | <a href="<?= e(url('views/admin/product.php')) ?>">
                     Product
                 </a>
+
+               
 
             <?php endif; ?>
 

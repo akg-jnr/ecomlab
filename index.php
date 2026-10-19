@@ -118,6 +118,20 @@ require __DIR__ . '/views/layout/header.php';
             ) ?>">
                 View Product
             </a>
+            <form
+                action="<?= e(url('actions/add_to_cart_action.php')) ?>"
+                method="post"
+>
+            <input
+                type="hidden"
+                name="product_id"
+                value="<?= (int) $product['product_id'] ?>"
+    >
+
+            <button type="submit">
+                Add to Cart
+            </button>
+        </form>
 
         </div>
 
