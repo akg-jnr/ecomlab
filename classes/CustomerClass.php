@@ -1,8 +1,6 @@
 <?php
 
-
 require_once __DIR__ . '/../core/db_class.php';
-
 
 class Customer extends Database
 {

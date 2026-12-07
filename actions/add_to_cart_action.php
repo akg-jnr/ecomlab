@@ -12,22 +12,34 @@ $product_id = filter_input(
 );
 
 if (!$product_id || $product_id < 1) {
+
     $_SESSION['error'] = 'Invalid product.';
+
     redirect('index.php');
 }
 
 try {
+
     $controller = new CartController();
 
     $ip = $controller->getUserIp();
 
-    $controller->addToCart(
+    $result = $controller->addToCart(
         $product_id,
         $ip
     );
 
-    $_SESSION['success'] = 'Product added to cart.';
-} catch (PDOException $exception) {
+    if (!$result) {
+
+        throw new RuntimeException(
+            'Product could not be added to the cart.'
+        );
+    }
+
+    $_SESSION['success'] =
+        'Product added to cart.';
+
+} catch (Throwable $exception) {
 
     error_log($exception->getMessage());
 

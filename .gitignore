@@ -1,2 +1,6 @@
-/core/db_cred.php
+
 /error/*.log
+
+core/paystack_config.php
+
+core/db_cred

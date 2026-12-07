@@ -52,6 +52,11 @@ require_once __DIR__ . '/layout/header.php';
             id="update-cart-form"
             action="<?= e(url('actions/update_qty_action.php')) ?>"
             method="post"
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= e(csrf_token()) ?>"
+>
         >
 
             <table>
@@ -197,7 +202,11 @@ require_once __DIR__ . '/layout/header.php';
             id="remove-cart-form"
             action="<?= e(url('actions/remove_from_cart_action.php')) ?>"
             method="post"
-        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= e(csrf_token()) ?>"
+            >   
 
             <button type="submit">
                 Remove Selected
@@ -212,7 +221,7 @@ require_once __DIR__ . '/layout/header.php';
                 Continue Shopping
             </a>
 
-            <a href="<?= e(url('views/checkout.php')) ?>">
+            <a href="<?= e(url('views/payment.php')) ?>">
                 Checkout
             </a>
 

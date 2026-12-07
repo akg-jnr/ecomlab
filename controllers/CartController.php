@@ -14,8 +14,6 @@ class CartController
 
     /**
      * Return the current visitor's IP address.
-     *
-     * Guest carts are identified using the IP address.
      */
     public function getUserIp()
     {
@@ -60,5 +58,63 @@ class CartController
     public function getCartCount($ip)
     {
         return $this->cartModel->getCartCount($ip);
+    }
+
+
+    // ==========================================
+    // TASK 13: PAYMENT INTEGRATION
+    // ==========================================
+
+
+    /**
+     * Capture the cart before payment.
+     */
+    public function snapshot($ip)
+    {
+        return $this->cartModel->snapshot($ip);
+    }
+
+
+    /**
+     * Record a verified payment.
+     */
+    public function processPayment(
+        $customer_id,
+        $ip,
+        $reference,
+        $amount,
+        $items
+    ) {
+        return $this->cartModel->processPayment(
+            $customer_id,
+            $ip,
+            $reference,
+            $amount,
+            $items
+        );
+    }
+
+
+    /**
+     * Retrieve an order belonging to a customer.
+     */
+    public function getOrderById($order_id, $customer_id)
+    {
+        return $this->cartModel->getOrderById(
+            $order_id,
+            $customer_id
+        );
+    }
+
+
+    /**
+     * Retrieve products belonging to an order.
+     */
+    public function getOrderItems($order_id, $customer_id)
+    {
+        return $this->cartModel->getOrderItems(
+            $order_id,
+            $customer_id
+        );
     }
 }
